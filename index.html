@@ -1,31 +1,103 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Registration Form</title>
+    <title>Advanced Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .gender, .hobbies {
+            display: flex;
+            gap: 15px;
+        }
+    </style>
 </head>
 <body>
 
-<h2>Registration Form</h2>
-
 <form>
-    <label>Full Name:</label><br>
-    <input type="text" name="name"><br><br>
+    <h2>Registration Form</h2>
 
-    <label>Email:</label><br>
-    <input type="email" name="email"><br><br>
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
 
-    <label>Password:</label><br>
-    <input type="password" name="password"><br><br>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
 
-    <label>Gender:</label><br>
-    <input type="radio" name="gender"> Male
-    <input type="radio" name="gender"> Female<br><br>
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" placeholder="Create a password" required>
 
-    <label>Course:</label><br>
-    <select>
-        <option>B.Tech</option>
-        <option>B.Sc</option>
-    </select><br><br>
+    <label>Gender:</label>
+    <div class="gender">
+        <input type="radio" name="gender" value="male" required> Male
+        <input type="radio" name="gender" value="female"> Female
+        <input type="radio" name="gender" value="other"> Other
+    </div>
+
+    <label for="dob">Date of Birth:</label>
+    <input type="date" id="dob" name="dob" required>
+
+    <label for="course">Course:</label>
+    <select id="course" name="course" required>
+        <option value="">Select Course</option>
+        <option value="btech">B.Tech</option>
+        <option value="bsc">B.Sc</option>
+        <option value="mba">MBA</option>
+        <option value="msc">M.Sc</option>
+    </select>
+
+    <label for="hobbies">Hobbies:</label>
+    <div class="hobbies">
+        <input type="checkbox" name="hobbies" value="reading"> Reading
+        <input type="checkbox" name="hobbies" value="sports"> Sports
+        <input type="checkbox" name="hobbies" value="music"> Music
+        <input type="checkbox" name="hobbies" value="travel"> Travel
+    </div>
+
+    <label for="address">Address:</label>
+    <textarea id="address" name="address" rows="3" placeholder="Enter your address"></textarea>
+
+    <label for="phone">Phone Number:</label>
+    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" pattern="[0-9]{10}" required>
 
     <input type="submit" value="Register">
 </form>
